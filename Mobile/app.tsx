@@ -2,11 +2,11 @@
 import 'react-native-gesture-handler';
 import React, { useEffect } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
+import RootNavigation from './navigation/RootNavigation';
 
 import { StatusBar } from 'expo-status-bar';
 import { View, StyleSheet } from 'react-native';
 
-import RootNavigation from './navigation/RootNavigation';
 
 export default function App() {
   useEffect(() => {
