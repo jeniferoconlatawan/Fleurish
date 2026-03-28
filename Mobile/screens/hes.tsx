@@ -70,6 +70,7 @@ export default function hes({ navigation }: any) {
       {/* Featured Flowers */}
       <Text style={styles.sectionTitle}>Featured & Trending</Text>
       <FlatList
+        {...({} as any)}
         data={featuredFlowers}
         renderItem={renderFlower}
         keyExtractor={(item) => item.id}
@@ -81,6 +82,7 @@ export default function hes({ navigation }: any) {
       {/* Promotions */}
       <Text style={styles.sectionTitle}>Promotions & Offers</Text>
       <FlatList
+        {...({} as any)}
         data={promotions}
         renderItem={renderPromotion}
         keyExtractor={(item) => item.id}

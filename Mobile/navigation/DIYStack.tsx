@@ -11,6 +11,7 @@ const Stack = createNativeStackNavigator<DIYStackParamList>();
 export default function DIYStack() {
   return (
     <Stack.Navigator
+     id="main-stack"
       screenOptions={{
         headerStyle: { backgroundColor: '#FFF8F6' },
         headerTintColor: '#2F3E2F',

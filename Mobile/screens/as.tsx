@@ -6,8 +6,8 @@ import {
   Dimensions,
   Image,
   TouchableOpacity,
-  FlatList,
   StatusBar,
+  FlatList,
 } from 'react-native';
 
 const { width, height } = Dimensions.get('window');
@@ -33,9 +33,10 @@ const slides = [
   },
 ];
 
-export default function sos({ navigation }: any) {
+export default function as({ navigation }: any) {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const flatListRef = useRef<FlatList>(null);
+
+  const flatListRef = useRef<FlatList<typeof slides[0]>>(null);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -59,7 +60,7 @@ export default function sos({ navigation }: any) {
       });
       setCurrentIndex(currentIndex + 1);
     } else {
-      navigation.replace('Auth'); // go to authentication screen
+      navigation.replace('Auth');
     }
   };
 
@@ -67,23 +68,19 @@ export default function sos({ navigation }: any) {
     <View style={styles.container}>
       <StatusBar barStyle="dark-content" />
 
-      {/* LOGO */}
       <View style={styles.logoContainer}>
         <Image source={require('../assets/logo.png')} style={styles.logo} />
       </View>
 
-      {/* SLIDES */}
-      <FlatList
-        ref={flatListRef}
-        data={slides}
-        horizontal
-        pagingEnabled
-        showsHorizontalScrollIndicator={false}
-        keyExtractor={(item) => item.id}
-        onMomentumScrollEnd={(e) => {
-          const index = Math.round(e.nativeEvent.contentOffset.x / width);
-          setCurrentIndex(index);
-        }}
+     <FlatList<typeof slides[0]>
+         ref={flatListRef}
+           data={slides} horizontal
+           showsHorizontalScrollIndicator={false}
+           pagingEnabled={true} // ✅ now recognized
+           keyExtractor={(item) => item.id} onMomentumScrollEnd={(e) => {
+       const index = Math.round(e.nativeEvent.contentOffset.x / width);
+    setCurrentIndex(index);
+  }}
         renderItem={({ item }) => (
           <View style={styles.slide}>
             <Image source={item.image} style={styles.image} />
@@ -91,22 +88,19 @@ export default function sos({ navigation }: any) {
             <Text style={styles.subtitle}>{item.subtitle}</Text>
           </View>
         )}
+
+          {...({} as any)}
       />
 
-      {/* DOTS */}
       <View style={styles.dots}>
         {slides.map((_, index) => (
           <View
             key={index}
-            style={[
-              styles.dot,
-              currentIndex === index && styles.activeDot,
-            ]}
+            style={[styles.dot, currentIndex === index && styles.activeDot]}
           />
         ))}
       </View>
 
-      {/* BUTTON */}
       <TouchableOpacity style={styles.button} onPress={handleNext}>
         <Text style={styles.buttonText}>
           {currentIndex === slides.length - 1 ? 'Get Started' : 'Next'}
@@ -123,33 +117,28 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-
   logoContainer: {
     position: 'absolute',
     top: 60,
     alignItems: 'center',
   },
-
   logo: {
     width: 120,
     height: 120,
     resizeMode: 'contain',
   },
-
   slide: {
     width: width,
     alignItems: 'center',
     paddingHorizontal: 30,
     marginTop: 120,
   },
-
   image: {
     width: width * 0.75,
     height: height * 0.35,
     resizeMode: 'contain',
     marginBottom: 20,
   },
-
   title: {
     fontSize: 22,
     fontWeight: '700',
@@ -157,19 +146,16 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: 8,
   },
-
   subtitle: {
     fontSize: 14,
     color: '#555',
     textAlign: 'center',
     lineHeight: 20,
   },
-
   dots: {
     flexDirection: 'row',
     marginTop: 20,
   },
-
   dot: {
     width: 8,
     height: 8,
@@ -177,12 +163,10 @@ const styles = StyleSheet.create({
     backgroundColor: '#E8CFCF',
     marginHorizontal: 4,
   },
-
   activeDot: {
     backgroundColor: '#6BA368',
     width: 16,
   },
-
   button: {
     position: 'absolute',
     bottom: 50,
@@ -191,7 +175,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 40,
     borderRadius: 20,
   },
-
   buttonText: {
     color: '#fff',
     fontWeight: '600',

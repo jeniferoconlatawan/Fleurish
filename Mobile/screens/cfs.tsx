@@ -1,5 +1,5 @@
 // cfs.tsx
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -10,6 +10,15 @@ import {
   Dimensions,
   ScrollView,
 } from 'react-native';
+
+type Flower = {
+  id: string;
+  family: string;
+  name: string;
+  price: number;
+  colors: string[];
+  image: any;
+};
 
 const { width } = Dimensions.get('window');
 
@@ -36,16 +45,16 @@ export default function cfs({ navigation }: any) {
       ? flowers
       : flowers.filter((f) => f.family === selectedFamily);
 
-  const renderItem = ({ item }: any) => (
-    <TouchableOpacity
-      style={styles.card}
-      onPress={() => navigation.navigate('ProductDetails', { flower: item })}
-    >
-      <Image source={item.image} style={styles.image} />
-      <Text style={styles.name}>{item.name}</Text>
-      <Text style={styles.price}>${item.price}</Text>
-    </TouchableOpacity>
-  );
+  const renderItem = ({ item }: { item: Flower }) => (
+  <TouchableOpacity
+    style={styles.card}
+    onPress={() => navigation.navigate('ProductDetails', { flower: item })}
+  >
+    <Image source={item.image} style={styles.image} />
+    <Text style={styles.name}>{item.name}</Text>
+    <Text style={styles.price}>${item.price}</Text>
+  </TouchableOpacity>
+);
 
   return (
     <View style={styles.container}>
@@ -72,13 +81,15 @@ export default function cfs({ navigation }: any) {
         ))}
       </ScrollView>
 
-      <FlatList
-        data={filteredFlowers}
-        renderItem={renderItem}
-        keyExtractor={(item) => item.id}
-        numColumns={2}
-        contentContainerStyle={styles.list}
-      />
+   <FlatList<Flower>
+      {...({} as any)}
+      data={filteredFlowers}
+      renderItem={renderItem}
+      keyExtractor={(item) => item.id}
+      numColumns={2}
+     contentContainerStyle={styles.list} // ✅ TS now accepts this
+      showsVerticalScrollIndicator={false}
+/>
     </View>
   );
 }

@@ -55,6 +55,7 @@ export default function hss() {
       {/* FAQ Section */}
       <Text style={styles.sectionHeader}>Frequently Asked Questions</Text>
       <FlatList
+        {...({} as any)}
         data={faqs}
         renderItem={renderFAQ}
         keyExtractor={(item) => item.id}

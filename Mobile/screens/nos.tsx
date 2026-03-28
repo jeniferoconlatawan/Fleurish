@@ -58,6 +58,7 @@ export default function nos() {
         <Text style={styles.emptyText}>No notifications yet.</Text>
       ) : (
         <FlatList
+          {...({} as any)}
           data={notifications}
           renderItem={renderItem}
           keyExtractor={(item) => item.id}

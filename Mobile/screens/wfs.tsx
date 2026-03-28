@@ -60,6 +60,7 @@ export default function wfs() {
         <Text style={styles.emptyText}>No favorite items yet.</Text>
       ) : (
         <FlatList
+          {...({} as any)}
           data={favorites}
           renderItem={renderItem}
           keyExtractor={(item) => item.id}

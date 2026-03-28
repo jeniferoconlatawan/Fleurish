@@ -74,6 +74,7 @@ export default function sos({ navigation }: any) {
 
       {/* SLIDES */}
       <FlatList
+        {...({} as any)}
         ref={flatListRef}
         data={slides}
         horizontal

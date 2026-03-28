@@ -12,6 +12,7 @@ const Stack = createNativeStackNavigator<OrdersStackParamList>();
 export default function OrdersStack() {
   return (
     <Stack.Navigator
+      id="main-stack"
       screenOptions={{
         headerStyle: { backgroundColor: '#FFF8F6' },
         headerTintColor: '#2F3E2F',

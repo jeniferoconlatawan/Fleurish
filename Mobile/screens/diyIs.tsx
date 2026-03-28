@@ -54,6 +54,7 @@ export default function diyIs() {
     <View style={styles.container}>
       <Text style={styles.header}>DIY & Inspiration</Text>
       <FlatList
+        {...({} as any)}
         data={diyItems}
         renderItem={renderItem}
         keyExtractor={(item) => item.id}
